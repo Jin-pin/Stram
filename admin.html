@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 · 智绘童心</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 30% 40%, rgba(157,123,255,0.06) 0%, transparent 50%),
+            linear-gradient(145deg, #F4F2FF 0%, #FEF8F5 100%);
+            min-height: 100vh; padding: 32px 24px;
+        }
+        .top-bar {
+            max-width: 1300px; margin: 0 auto 32px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .back-link { color: #4E5A6B; text-decoration: none; }
+        .container {
+            max-width: 1300px; margin:0 auto;
+            background: rgba(255,255,255,0.5); backdrop-filter: blur(12px);
+            border-radius: 48px; padding: 40px; box-shadow: 0 25px 45px -12px rgba(0,0,0,0.05);
+        }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .card { background: white; border-radius: 36px; padding: 28px; }
+        .kpi { font-size: 3rem; font-weight: 700; background: linear-gradient(145deg,#A78BFA,#C4B5FD); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    </style>
+</head>
+<body>
+<div class="top-bar">
+    <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> 返回首页</a>
+    <div><i class="fas fa-seedling" style="color:#A78BFA;"></i> <span style="font-weight:700;">智绘童心 · 管理后台</span></div>
+    <div></div>
+</div>
+<div class="container">
+    <h2 style="margin-bottom:32px;"><i class="fas fa-chart-line" style="color:#A78BFA;"></i> 园所运营数据总览</h2>
+    <div class="grid-2">
+        <div class="card">
+            <h3>📊 本月使用趋势</h3>
+            <canvas id="trendChart" width="400" height="200" style="max-height:200px;"></canvas>
+        </div>
+        <div class="card">
+            <h3>🧩 教具使用排行</h3>
+            <div style="margin:20px 0;"><span>光影探索盒</span> <span style="float:right;">89%</span><div style="background:#eee; height:8px; border-radius:4px; margin:6px 0;"><div style="width:89%; background:#A78BFA; height:8px; border-radius:4px;"></div></div></div>
+            <div><span>磁力乐园</span> <span style="float:right;">76%</span><div style="background:#eee; height:8px; border-radius:4px;"><div style="width:76%; background:#A78BFA; height:8px; border-radius:4px;"></div></div></div>
+        </div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:30px;">
+        <div class="card"><span class="kpi">12</span> <span>合作园所</span></div>
+        <div class="card"><span class="kpi">486</span> <span>活跃幼儿</span></div>
+        <div class="card"><span class="kpi">96</span> <span>课程活动</span></div>
+    </div>
+</div>
+<script>
+    const ctx = document.getElementById('trendChart').getContext('2d');
+    new Chart(ctx, { type: 'line', data: { labels: ['周一','周二','周三','周四','周五'], datasets: [{ label: '测评次数', data: [28,35,42,38,50], borderColor: '#A78BFA', tension: 0.3 }] } });
+</script>
+</body>
+</html>

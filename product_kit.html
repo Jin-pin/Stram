@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>探究教具 · 智绘童心</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 80% 20%, rgba(0,194,168,0.05) 0%, transparent 40%),
+            linear-gradient(145deg, #F0FDFA 0%, #FFF9F5 100%);
+            min-height: 100vh; padding: 32px 24px; color: #1F1A17;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+        .back-link { color: #4E5A6B; text-decoration: none; }
+        .back-link:hover { color: #FF5E3A; }
+        .content-card {
+            background: rgba(255,255,255,0.6); backdrop-filter: blur(12px);
+            border-radius: 48px; padding: 48px; box-shadow: 0 25px 45px -12px rgba(0,0,0,0.05);
+        }
+        h1 { font-size: 2.8rem; font-weight: 700; margin-bottom: 24px; }
+        .kit-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin: 32px 0; }
+        .kit-card {
+            background: white; border-radius: 32px; padding: 28px;
+            box-shadow: 0 12px 24px -8px rgba(0,0,0,0.04);
+            transition: transform 0.3s;
+        }
+        .kit-card:hover { transform: translateY(-6px); }
+        .kit-icon { font-size: 2.8rem; color: #00C2A8; margin-bottom: 16px; }
+        .btn-outline {
+            border: 1.5px solid #FF8A5C; padding: 12px 28px; border-radius: 60px;
+            color: #FF5E3A; font-weight: 600; text-decoration: none; display: inline-block;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top-bar">
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> 返回首页</a>
+        <div><i class="fas fa-seedling" style="color:#00C2A8;"></i> <span style="font-weight:700;">智绘童心</span></div>
+        <div></div>
+    </div>
+    <div class="content-card">
+        <h1><i class="fas fa-shapes" style="color:#00C2A8;"></i> 实体探究教具包</h1>
+        <p style="font-size:1.2rem;">工业软件专业设计 · 3D打印原型 · 5套主题工具包</p>
+        <div class="kit-grid">
+            <div class="kit-card"><div class="kit-icon"><i class="fas fa-lightbulb"></i></div><h3>光影探索盒</h3><p>光源、彩色滤片、投影材料，探索光与影的奥秘。</p></div>
+            <div class="kit-card"><div class="kit-icon"><i class="fas fa-magnet"></i></div><h3>磁力乐园</h3><p>多种磁铁、磁性/非磁性材料，感知磁场与极性。</p></div>
+            <div class="kit-card"><div class="kit-icon"><i class="fas fa-water"></i></div><h3>沉浮实验室</h3><p>不同材质物品、量杯，探究浮力与密度。</p></div>
+            <div class="kit-card"><div class="kit-icon"><i class="fas fa-gear"></i></div><h3>简单机械</h3><p>齿轮、杠杆、滑轮组件，理解力的传递。</p></div>
+            <div class="kit-card"><div class="kit-icon"><i class="fas fa-leaf"></i></div><h3>自然观察箱</h3><p>放大镜、标本夹、记录卡，亲近生命科学。</p></div>
+        </div>
+        <div style="text-align:center; margin-top:20px;"><a href="contact.html" class="btn-outline"><i class="fas fa-cube"></i> 申请教具样品</a></div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏化课程 · 智绘童心</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 30% 70%, rgba(255,194,51,0.05) 0%, transparent 40%),
+            linear-gradient(145deg, #FFF3EA 0%, #FEF8F5 100%);
+            min-height: 100vh; padding: 32px 24px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+        .back-link { color: #4E5A6B; text-decoration: none; }
+        .content-card {
+            background: rgba(255,255,255,0.65); backdrop-filter: blur(12px);
+            border-radius: 48px; padding: 48px;
+        }
+        h1 { font-size: 2.8rem; font-weight: 700; }
+        .stats-big { font-size: 4rem; font-weight: 800; color: #FFB347; }
+        .domain-tag { background: #FFC23320; padding: 12px 24px; border-radius: 60px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top-bar">
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> 返回首页</a>
+        <div></div>
+    </div>
+    <div class="content-card">
+        <h1><i class="fas fa-book-open" style="color:#FFB347;"></i> 游戏化科学活动库</h1>
+        <div style="display:flex; gap:40px; margin: 32px 0; flex-wrap:wrap;">
+            <div><span class="stats-big">96</span> <span style="font-size:1.5rem;">个活动方案</span></div>
+            <div><span class="stats-big">3</span> <span style="font-size:1.5rem;">大科学领域</span></div>
+        </div>
+        <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:32px;">
+            <span class="domain-tag"><i class="fas fa-seedling"></i> 生命科学 (32个)</span>
+            <span class="domain-tag"><i class="fas fa-atom"></i> 物质科学 (32个)</span>
+            <span class="domain-tag"><i class="fas fa-globe-asia"></i> 地球与空间 (32个)</span>
+        </div>
+        <p>每个活动均包含：探究目标、材料清单、引导话术、评价指标、延伸建议。与教具包无缝配合，即拿即用。</p>
+        <div style="margin-top:40px;"><a href="whitepaper.html" class="btn-outline" style="border:1.5px solid #FFB347; color:#C28F1A;">📥 下载课程样章</a></div>
+    </div>
+</div>
+</body>
+</html>

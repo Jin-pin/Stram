@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>智绘童心 · 多模态幼儿科学素养评价 | 国家双创</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #FF5E3A;
+            --primary-glow: #FF8A5C;
+            --accent-cyan: #00C2A8;
+            --accent-purple: #9D7BFF;
+            --accent-yellow: #FFC233;
+            --surface: #FFFFFF;
+            --text-main: #1F1A17;
+            --text-secondary: #4E5A6B;
+            --border-light: rgba(0,0,0,0.04);
+            --shadow-card: 0 20px 35px -8px rgba(0,0,0,0.04), 0 8px 20px -6px rgba(255, 94, 58, 0.06);
+            --shadow-elevated: 0 30px 50px -16px rgba(255, 94, 58, 0.12);
+            --transition: all 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 20% 30%, rgba(255,194,51,0.05) 0%, transparent 35%),
+            radial-gradient(circle at 85% 70%, rgba(0,194,168,0.04) 0%, transparent 40%),
+            linear-gradient(135deg, #FFF5F0 0%, #FEF8F5 100%);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            padding: 32px 24px;
+        }
+        .container {
+            max-width: 1340px;
+            margin: 0 auto;
+        }
+
+        /* ----- 头部导航 (新增) ----- */
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            padding: 8px 0;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .logo i {
+            background: linear-gradient(135deg, var(--primary), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 2rem;
+        }
+        .logo span {
+            background: linear-gradient(145deg, #FF5E3A, #FF8A5C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-btn {
+            border: 1.5px solid rgba(255,94,58,0.3);
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(8px);
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .nav-btn:hover {
+            background: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px -6px var(--primary-glow);
+        }
+
+        /* ----- Hero 区域 (优化间距与层级) ----- */
+        .hero {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,94,58,0.08);
+            backdrop-filter: blur(8px);
+            padding: 8px 28px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            border: 1px solid rgba(255,94,58,0.2);
+            margin-bottom: 28px;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            background: linear-gradient(145deg, #1F1A17 0%, #4E2E1E 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        .hero h1 i {
+            background: linear-gradient(135deg, var(--primary), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 3.5rem;
+        }
+        .hero-sub {
+            font-size: 1.25rem;
+            color: #6F4E3C;
+            max-width: 720px;
+            margin: 0 auto 32px;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .stat-icon {
+            width: 48px; height: 48px;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 18px -6px rgba(0,0,0,0.04);
+            color: var(--primary);
+        }
+        .stat-content { text-align: left; }
+        .stat-number { font-size: 1.8rem; font-weight: 700; color: #1F1A17; line-height: 1.2; }
+        .stat-label { color: #6F4E3C; font-size: 0.9rem; }
+
+        /* ----- 角色卡片区 (原有三张) ----- */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 36px;
+            letter-spacing: -0.01em;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-bottom: 80px;
+        }
+        .role-card {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 36px 28px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(255,255,255,0.8);
+            transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .role-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 40px;
+            padding: 1px;
+            background: linear-gradient(145deg, rgba(255,94,58,0.15), transparent 70%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .role-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-elevated);
+            background: rgba(255,255,255,0.85);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+        .icon-circle {
+            width: 72px; height: 72px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 18px 28px -10px rgba(0,0,0,0.1);
+        }
+        .icon-circle i { font-size: 2.5rem; color: white; }
+        .card-header h2 { font-size: 1.9rem; font-weight: 700; }
+        .card-desc { color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6; }
+        .feature-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+        .tag {
+            background: rgba(0,0,0,0.02);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #5F4A3A;
+            border: 0.5px solid rgba(0,0,0,0.04);
+            backdrop-filter: blur(4px);
+        }
+        .tag i { margin-right: 6px; color: var(--primary); }
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            border-top: 1px solid rgba(0,0,0,0.04);
+            padding-top: 22px;
+        }
+        .btn-role {
+            background: linear-gradient(145deg, #FF5E3A, #FF8A5C);
+            color: white;
+            padding: 12px 26px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 12px 22px -8px rgba(255,94,58,0.25);
+            transition: var(--transition);
+        }
+        .role-card:hover .btn-role { background: #E64A2E; box-shadow: 0 18px 28px -10px #FF5E3A; }
+
+        /* ----- 新增：产品特色卡片 (四张，可跳转详情) ----- */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 28px 24px;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid rgba(255,255,255,0.6);
+            transition: var(--transition);
+        }
+        .feature-card:hover {
+            background: white;
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card);
+            border-color: var(--primary-glow);
+        }
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        .feature-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* ----- 底部 CTA 与页脚 ----- */
+        .cta-section {
+            background: linear-gradient(105deg, #FF5E3A 0%, #FF8A5C 100%);
+            border-radius: 48px;
+            padding: 56px 48px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 48px;
+            box-shadow: 0 25px 40px -12px rgba(255,94,58,0.3);
+        }
+        .cta-content h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .cta-btn {
+            background: white;
+            color: var(--primary);
+            padding: 16px 40px;
+            border-radius: 60px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.1);
+        }
+        .cta-btn:hover {
+            transform: scale(1.02);
+            background: #FFF3EA;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #8F7A6A;
+            font-size: 0.9rem;
+            padding: 24px 0;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        .footer-links a {
+            color: #6F4E3C;
+            text-decoration: none;
+            margin-left: 32px;
+        }
+
+        @media (max-width: 1000px) {
+            .nav-links { display: none; }
+            .card-grid, .feature-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.8rem; }
+            .cta-section { flex-direction: column; text-align: center; gap: 24px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 简洁导航 -->
+    <div class="top-nav">
+        <div class="logo">
+            <i class="fas fa-seedling"></i>
+            <span>智绘童心</span>
+        </div>
+        <div class="nav-links">
+            <a href="#">解决方案</a>
+            <a href="#">产品</a>
+            <a href="#">案例</a>
+            <a href="#">定价</a>
+            <a href="#" class="nav-btn">预约演示</a>
+        </div>
+    </div>
+
+    <!-- Hero 区 -->
+    <div class="hero">
+        <div class="hero-badge">
+            <i class="fas fa-robot"></i> 国家双创重点培育 · 多模态AI评价
+        </div>
+        <h1>
+            <i class="fas fa-seedling"></i> 智绘童心<br>让科学思维看得见
+        </h1>
+        <div class="hero-sub">
+            基于多模态大模型 · 填补幼儿科学素养过程性评价空白
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="stat-content">
+                    <div class="stat-number">86%</div>
+                    <div class="stat-label">评价准确率</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                <div class="stat-content">
+                    <div class="stat-number">80%</div>
+                    <div class="stat-label">效率提升</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-cubes"></i></div>
+                <div class="stat-content">
+                    <div class="stat-number">5套</div>
+                    <div class="stat-label">3D教具</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-gamepad"></i></div>
+                <div class="stat-content">
+                    <div class="stat-number">96个</div>
+                    <div class="stat-label">游戏化活动</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 角色卡片区 (保留跳转) -->
+    <h2 class="section-title">选择你的身份，开启科学之旅</h2>
+    <div class="card-grid">
+        <!-- 幼儿卡片 -->
+        <a href="kid.html" class="role-card">
+            <div class="card-header">
+                <div class="icon-circle" style="background: linear-gradient(145deg, #4ECDC4, #6EE7DF);">
+                    <i class="fas fa-child"></i>
+                </div>
+                <h2>小小科学家</h2>
+            </div>
+            <div class="card-desc">
+                AI绘画·语音问答·行为捕捉，生成专属科学素养雷达图。
+            </div>
+            <div class="feature-tags">
+                <span class="tag"><i class="fas fa-paint-brush"></i> 多模态交互</span>
+                <span class="tag"><i class="fas fa-chart-pie"></i> 四级雷达</span>
+                <span class="tag"><i class="fas fa-star"></i> 个性化报告</span>
+            </div>
+            <div class="card-footer">
+                <span class="data-badge"><i class="fas fa-database"></i> 已采集120+段数据</span>
+                <span class="btn-role">开始探索 <i class="fas fa-arrow-right"></i></span>
+            </div>
+        </a>
+        <!-- 教师卡片 -->
+        <a href="teacher.html" class="role-card">
+            <div class="card-header">
+                <div class="icon-circle" style="background: linear-gradient(145deg, #FF8A5C, #FFB347);">
+                    <i class="fas fa-chalkboard-user"></i>
+                </div>
+                <h2>教师工作台</h2>
+            </div>
+            <div class="card-desc">
+                班级数据看板、成长档案与课程推送，AI辅助评价效率提升80%。
+            </div>
+            <div class="feature-tags">
+                <span class="tag"><i class="fas fa-users"></i> 班级雷达总览</span>
+                <span class="tag"><i class="fas fa-file-alt"></i> 一键报告</span>
+                <span class="tag"><i class="fas fa-puzzle-piece"></i> 课程推送</span>
+            </div>
+            <div class="card-footer">
+                <span class="data-badge"><i class="fas fa-check-circle" style="color:#00C2A8;"></i> 100%教师认可</span>
+                <span class="btn-role">进入工作台 <i class="fas fa-arrow-right"></i></span>
+            </div>
+        </a>
+        <!-- 管理员卡片 -->
+        <a href="admin.html" class="role-card">
+            <div class="card-header">
+                <div class="icon-circle" style="background: linear-gradient(145deg, #A78BFA, #C4B5FD);">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <h2>管理后台</h2>
+            </div>
+            <div class="card-desc">
+                园所运营数据、教具分析、多模态数据库，驱动科学决策。
+            </div>
+            <div class="feature-tags">
+                <span class="tag"><i class="fas fa-building"></i> 多园所管理</span>
+                <span class="tag"><i class="fas fa-shield-alt"></i> 本地部署</span>
+                <span class="tag"><i class="fas fa-chart-bar"></i> 趋势分析</span>
+            </div>
+            <div class="card-footer">
+                <span class="data-badge"><i class="fas fa-gem"></i> 前100所免费试用</span>
+                <span class="btn-role">进入后台 <i class="fas fa-arrow-right"></i></span>
+            </div>
+        </a>
+    </div>
+
+    <!-- 新增：产品特色卡片区 (可跳转到更多详情页) -->
+    <h2 class="section-title">为什么选择智绘童心？</h2>
+    <div class="feature-grid">
+        <a href="product_ai.html" class="feature-card">
+            <div class="feature-icon"><i class="fas fa-microchip"></i></div>
+            <h3>多模态AI评价</h3>
+            <p>图像+语音+行为，构建四级科学素养雷达，过程性评价填补行业空白。</p>
+        </a>
+        <a href="product_kit.html" class="feature-card">
+            <div class="feature-icon"><i class="fas fa-shapes"></i></div>
+            <h3>实体探究教具</h3>
+            <p>5套3D打印教具，包含光影探索盒、磁力乐园等，软硬一体沉浸式学习。</p>
+        </a>
+        <a href="product_course.html" class="feature-card">
+            <div class="feature-icon"><i class="fas fa-book-open"></i></div>
+            <h3>游戏化课程</h3>
+            <p>96个科学活动方案，覆盖生命、物质、地球三大领域，即拿即用。</p>
+        </a>
+        <a href="product_security.html" class="feature-card">
+            <div class="feature-icon"><i class="fas fa-lock"></i></div>
+            <h3>数据安全私有化</h3>
+            <p>支持本地部署，幼儿敏感数据不出园，符合等保2.0三级认证要求。</p>
+        </a>
+    </div>
+
+    <!-- 底部行动号召 -->
+    <div class="cta-section">
+        <div class="cta-content">
+            <h3>前100所幼儿园免费试用一学期</h3>
+            <p style="opacity:0.9;">立即预约，获取专属科学素养评价方案与白皮书。</p>
+        </div>
+        <a href="contact.html" class="cta-btn">
+            <i class="fas fa-gift"></i> 锁定免费名额
+        </a>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+        <div>© 2025 智绘童心 · 抚州幼儿师范高等专科学校 · 国家双创重点项目</div>
+        <div class="footer-links">
+            <a href="about.html">关于我们</a>
+            <a href="whitepaper.html">白皮书</a>
+            <a href="privacy.html">隐私条款</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>预约演示 · 智绘童心</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #FFF5F0 0%, #FEF8F5 100%);
+            min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+        }
+        .form-card {
+            max-width: 560px; width: 100%;
+            background: rgba(255,255,255,0.75); backdrop-filter: blur(16px);
+            border-radius: 48px; padding: 48px; box-shadow: 0 30px 50px -16px rgba(255,94,58,0.12);
+            border: 1px solid rgba(255,94,58,0.2);
+        }
+        h2 { font-size: 2.4rem; font-weight: 700; margin-bottom: 28px; }
+        .input-field {
+            width: 100%; padding: 16px 24px; border-radius: 60px; border: 1.5px solid #F0D9CC;
+            background: white; font-size: 1rem; margin-bottom: 20px;
+        }
+        .btn-primary {
+            background: linear-gradient(145deg, #FF5E3A, #FF8A5C);
+            color: white; border: none; padding: 16px 32px; border-radius: 60px;
+            font-weight: 700; width: 100%; font-size: 1.1rem; cursor: pointer;
+        }
+        .back-link { display: block; margin-top: 24px; text-align: center; color: #6F4E3C; }
+    </style>
+</head>
+<body>
+<div class="form-card">
+    <h2><i class="fas fa-gift" style="color:#FF5E3A;"></i> 锁定免费试用</h2>
+    <p style="margin-bottom:28px;">前100所幼儿园免费一学期 · 顾问24h内联系</p>
+    <form id="contactForm">
+        <input class="input-field" type="text" placeholder="园长/负责人姓名" required>
+        <input class="input-field" type="text" placeholder="幼儿园名称" required>
+        <input class="input-field" type="tel" placeholder="联系电话" required>
+        <button type="submit" class="btn-primary">立即预约演示</button>
+    </form>
+    <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> 返回首页</a>
+</div>
+<script>
+    document.getElementById('contactForm').addEventListener('submit', (e) => { e.preventDefault(); alert('感谢预约！智绘童心顾问将尽快与您联系。'); });
+</script>
+</body>
+</html>
